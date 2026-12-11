@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#152c35">
+<title>The Explorer's Vault • Three Puzzle Quest</title>
+<style>
+:root{color-scheme:light;--ink:#152c35;--paper:#f6f1e6;--orange:#c34b22;--teal:#176d65;--line:#d9d4c7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c34b22;outline-offset:4px}header{background:var(--ink);color:#fff9ed;padding:52px 24px 40px;position:relative;overflow:hidden}header:after{content:'✧';position:absolute;right:7%;top:-75px;font-size:300px;color:#ffffff08;pointer-events:none}.wrap{max-width:920px;margin:auto;position:relative}.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:#efb578}h1{font:700 clamp(36px,7vw,64px)/1.1 Georgia,serif;margin:15px 0}header p{max-width:580px;color:#d9e2df}nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}nav a{color:#fff9ed;text-decoration:none;border:1px solid #64757a;border-radius:30px;padding:8px 17px;font-size:14px}nav a:hover{background:#ffffff15}.progress{display:flex;align-items:center;gap:14px;margin-top:25px;font-size:14px}.track{width:160px;height:6px;border-radius:4px;background:#ffffff25;overflow:hidden}.track span{height:100%;display:block;background:#e8b27b;transition:width .4s;width:0}main{padding:30px 20px 50px}.intro{display:flex;gap:14px;align-items:baseline;margin-bottom:27px;font-size:14px;color:#536066}.intro strong{color:var(--ink)}article{background:#fffdf7;border:1px solid var(--line);border-radius:18px;padding:clamp(22px,5vw,42px);margin-bottom:26px;scroll-margin-top:20px;box-shadow:0 7px 25px #152c3505}article.solved{border-color:var(--teal)}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center}.level{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--orange);font-weight:800}.stamp{color:var(--teal);font-size:13px;font-weight:700}h2{font:700 clamp(27px,5vw,35px)/1.2 Georgia,serif;margin:15px 0}h3{font-size:16px;margin:0 0 8px}.sub{color:#627075;font-size:14px;margin-top:-5px}.display{background:#152c35;color:#fff9ed;border-radius:12px;text-align:center;padding:24px 16px;margin:25px 0;letter-spacing:.14em;font:700 clamp(18px,4vw,26px)/1.8 ui-monospace,monospace;overflow-wrap:anywhere}.example{background:#eeeee4;border-radius:9px;padding:12px 17px;font-size:14px}.answer-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:end}label{font-size:14px;font-weight:650;display:block}input{width:100%;max-width:300px;padding:10px 13px;background:white;border:1px solid #9ca9aa;border-radius:7px;color:var(--ink)}button.primary{background:var(--ink);color:white;border:1px solid var(--ink);border-radius:7px;padding:11px 21px;font-size:14px;font-weight:700}button.primary:hover{background:#28505a}.message{min-height:28px;font-size:14px;margin:12px 0 0;font-weight:650}.message[data-good="true"]{color:var(--teal)}.message[data-good="false"]{color:#a33920}.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px;border-top:1px solid var(--line);padding-top:15px}.quiet{border:0;background:none;color:#526368;text-decoration:underline;text-underline-offset:3px;padding:6px 0;font-size:13px}.hint,.solution{border-left:3px solid #cda36d;background:#f6f0e2;padding:12px 16px;font-size:15px;margin:12px 0 0}.hint p{margin:5px 0}.solution{border-color:var(--teal);background:#eaf3ed}.clues{list-style:none;padding:0;display:grid;gap:10px}.clues li{display:flex;align-items:center;gap:20px;padding:12px 16px;background:#f1eee5;border-radius:9px;font-size:15px}.digits{font:750 24px ui-monospace,monospace;letter-spacing:.2em;white-space:nowrap}ol{padding-left:23px}ol li{padding-left:5px;margin:9px 0}.table-wrap{overflow-x:auto;margin-top:24px}table{border-collapse:collapse;width:100%;min-width:510px;font-size:14px}th{text-align:left;color:#596c70;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:10px 8px}td{padding:9px 8px;border-top:1px solid var(--line)}td:first-child{font-weight:700}select{width:100%;min-width:110px;padding:9px 5px;border:1px solid #a8b2b1;border-radius:6px;background:white;color:var(--ink);font-size:14px}.scroll-note{font-size:12px;color:#627075}.scratch{margin-top:20px}textarea{font:15px/1.5 system-ui,sans-serif;width:100%;min-height:105px;background:#fffdf7;border:1px solid var(--line);border-radius:7px;padding:12px;resize:vertical;color:var(--ink)}summary{cursor:pointer;font-size:14px;color:#526368}footer{text-align:center;font-size:13px;color:#627075;padding:0 20px 35px}.celebrate{background:#e5eee5;border:1px solid #8da99b;border-radius:14px;padding:25px;text-align:center;margin-bottom:25px}.celebrate h2{margin:0 0 8px}.celebrate p{margin:0}button.reset{margin-top:15px} [hidden]{display:none!important}@media(max-width:520px){header{padding-top:35px}.intro{display:block}.clues li{gap:12px;padding:12px}.digits{font-size:21px}.answer-row label{width:100%}input{max-width:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media print{header{background:white;color:#152c35;padding:10px}header p{color:#152c35}nav,.progress,.tools,.answer-row button,footer,.scratch,.scroll-note{display:none}article{break-inside:avoid;box-shadow:none;margin:10px 0;padding:20px}body{font-size:12px}.display{background:#eee;color:#152c35}main{padding:0}.clues li{padding:5px}.message:empty{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">A mission for curious minds · Ages 10+</div>
+<h1>The Explorer’s Vault</h1>
+<p>Three puzzles. Three discoveries. Can you crack the message, open the lock, and untangle the final mystery?</p>
+<nav aria-label="Choose a puzzle"><a href="#puzzle1">01 · Medium</a><a href="#puzzle2">02 · Hard</a><a href="#puzzle3">03 · Hardest</a></nav>
+<div class="progress"><div class="track" role="progressbar" aria-label="Puzzles solved" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span id="bar"></span></div><span id="progressText" aria-live="polite">0 of 3 solved</span></div>
+</div></header>
+<main class="wrap">
+<div class="intro"><strong>Your explorer’s kit:</strong><span>A pencil, some paper, and a little patience. No timer. Try as many times as you like.</span></div>
+<noscript><p>This page needs JavaScript for answer checking. You can still solve the puzzles on paper.</p></noscript>
+<article id="puzzle1">
+<div class="topline"><span class="level">01 / Medium</span><span class="stamp" id="stamp1"></span></div>
+<h2>The secret message</h2><p class="sub">Skill: spotting a rule and following it carefully</p>
+<p>You find a note beside a locked vault. Every letter in the original message was moved <strong>3 places forward</strong> in the alphabet. After Z, it wraps around to A.</p>
+<div class="example">For example: CAT becomes FDW. To decode it, move each letter 3 places backward.</div>
+<div class="display" aria-label="Encoded message">WKH NHB LV XQGHU WKH FORFN</div>
+<p><strong>Which object is the key hidden under?</strong></p>
+<form id="form1" class="answer-row" autocomplete="off"><label>Your answer<input id="answer1" type="text" placeholder="Name the object" spellcheck="false" required></label><button class="primary" type="submit">Check answer →</button></form>
+<p class="message" id="message1" role="status"></p>
+<div class="tools"><button type="button" class="quiet" data-hint="1">Give me a hint</button><button type="button" class="quiet" data-reveal="1">Reveal solution</button></div>
+<div class="hint" id="hint1" hidden></div><div class="solution" id="solution1" hidden><strong>The answer is CLOCK.</strong> The note says: “THE KEY IS UNDER THE CLOCK.” For example, F → C, O → L, R → O, F → C, and N → K.</div>
+</article>
+<article id="puzzle2">
+<div class="topline"><span class="level">02 / Hard</span><span class="stamp" id="stamp2"></span></div>
+<h2>The three-digit lock</h2><p class="sub">Skill: elimination and careful deduction</p>
+<p>The key reveals a box with a three-digit lock. Use all five clues to work out its code.</p>
+<p><strong>Rules:</strong> The code has three different digits. It may start with 0. Each clue gives the <em>exact</em> number of correct digits; all other digits in that clue are absent from the code.</p>
+<ul class="clues">
+<li><span class="digits">682</span><span>One digit is correct and in the right place.</span></li>
+<li><span class="digits">614</span><span>One digit is correct, but in the wrong place.</span></li>
+<li><span class="digits">206</span><span>Two digits are correct, both in the wrong places.</span></li>
+<li><span class="digits">738</span><span>No digit is correct.</span></li>
+<li><span class="digits">780</span><span>One digit is correct, but in the wrong place.</span></li>
+</ul>
+<form id="form2" class="answer-row" autocomplete="off"><label>The three-digit code<input id="answer2" type="text" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" placeholder="e.g. 012" required></label><button class="primary" type="submit">Open the lock →</button></form>
+<p class="message" id="message2" role="status"></p>
+<div class="tools"><button type="button" class="quiet" data-hint="2">Give me a hint</button><button type="button" class="quiet" data-reveal="2">Reveal solution</button></div>
+<div class="hint" id="hint2" hidden></div><div class="solution" id="solution2" hidden><strong>The code is 042.</strong><p>738 rules out 7, 3, and 8. So 780 tells us 0 is in the code, but not last. In 682, the correct digit cannot be 6: that would put 6 first, contradicting 614. So 2 is last and 6 is absent.</p><p>206 says 0 is not in the middle, so it must be first. Finally, 614 gives us 4, which cannot be last. It goes in the middle: 042.</p></div>
+</article>
+<article id="puzzle3">
+<div class="topline"><span class="level">03 / Hardest</span><span class="stamp" id="stamp3"></span></div>
+<h2>The four explorers</h2><p class="sub">Skill: combining clues into one complete solution</p>
+<p>Inside the box is a record of four explorers: <strong>Ava, Leo, Noah, and Mia</strong>. Each visited a different room and found a different treasure.</p>
+<p>The rooms stand in a straight line, numbered <strong>1 to 4 from left to right</strong>. Each room has one color (blue, green, red, or gold), one explorer, and one treasure (compass, key, map, or crystal). Use every name, color, and treasure exactly once.</p>
+<ol>
+<li>Ava’s room is somewhere to the left of Noah’s room.</li>
+<li>Mia’s room is immediately to the right of the red room.</li>
+<li>The blue room is immediately to the left of the green room.</li>
+<li>The key was found in the green room.</li>
+<li>The crystal was found somewhere to the right of the map.</li>
+<li>Leo’s room is somewhere to the left of the room with the key.</li>
+<li>Noah found the map.</li>
+<li>The compass and the key were found in neighboring rooms.</li>
+<li>The gold room is room 4.</li>
+</ol>
+<p><strong>Who visited each room, what color was it, and what did they find?</strong></p>
+<form id="form3"><div class="table-wrap"><table><thead><tr><th scope="col">Room</th><th scope="col">Explorer</th><th scope="col">Color</th><th scope="col">Treasure</th></tr></thead><tbody id="rooms"></tbody></table></div><p class="scroll-note">On a small screen, swipe the table sideways if needed.</p><button class="primary" type="submit">Check my deductions →</button></form>
+<p class="message" id="message3" role="status"></p>
+<div class="tools"><button type="button" class="quiet" data-hint="3">Give me a hint</button><button type="button" class="quiet" data-reveal="3">Reveal solution</button></div>
+<div class="hint" id="hint3" hidden></div><div class="solution" id="solution3" hidden><strong>1: Leo · Blue · Compass<br>2: Ava · Green · Key<br>3: Noah · Red · Map<br>4: Mia · Gold · Crystal</strong><p>Blue and green must be rooms 1–2 or 2–3, because room 4 is gold. Suppose they were 2–3: red would be room 1, putting Mia in room 2. The key would be in room 3, so its neighboring compass would be in room 2 or 4. The map and crystal would then need rooms 1 and the remaining room, with the map first. That puts Noah and the map in room 1, leaving no room for Ava to his left. Impossible!</p><p>So blue and green are 1–2. Gold is 4, so red is 3 and Mia is 4. The key is in 2, putting Leo in 1. Ava must be left of Noah, so Ava is 2 and Noah is 3. Noah’s map is in 3, the crystal is 4, and the compass is 1.</p></div>
+</article>
+<div class="celebrate" id="complete" hidden><div class="eyebrow" style="color:var(--teal)">Mission complete</div><h2>The vault is yours!</h2><p>You cracked a cipher, opened a lock, and solved the explorers’ mystery.</p></div>
+<details class="scratch"><summary>Open a scratchpad for your notes</summary><label for="notes">Your working (stays here while this page is open)</label><textarea id="notes" placeholder="Try an idea. Cross something out. Try again."></textarea></details>
+</main>
+<footer>Made for curious minds. Take a break whenever you need one.<br><button class="quiet reset" id="reset" type="button">Start a fresh attempt</button></footer>
+<script>
+const solved = new Set();
+const hints = {
+  1: ['Try decoding the first word: W → T, K → H, H → E.', 'The last word names something that tells the time.'],
+  2: ['Start with 738. Cross out those three digits everywhere else.', 'Now use 780: the code includes 0, but 0 is not last.', 'Compare 682 with 614. If 6 were correct and first, could both clues be true?'],
+  3: ['Room 4 is gold, so the neighboring blue–green pair can only be rooms 1–2 or 2–3.', 'Test blue–green in rooms 2–3. Red must then be room 1, Mia room 2, and the key room 3. Try placing the remaining treasures.', 'That test forces Noah and the map into room 1. But Ava must be left of Noah! So blue–green must be rooms 1–2.']
+};
+const hintCounts = {1:0,2:0,3:0};
+const expected = [['Leo','Blue','Compass'],['Ava','Green','Key'],['Noah','Red','Map'],['Mia','Gold','Crystal']];
+const choices = [['Ava','Leo','Mia','Noah'],['Blue','Green','Red','Gold'],['Compass','Key','Map','Crystal']];
+const categories = ['explorer','color','treasure'];
+const byId = id => document.getElementById(id);
+for (let room = 0; room < 4; room++) {
+  const row = document.createElement('tr');
+  const heading = document.createElement('th');
+  heading.scope = 'row';
+  heading.textContent = room + 1;
+  row.append(heading);
+  choices.forEach((options, column) => {
+    const cell = document.createElement('td');
+    const select = document.createElement('select');
+    select.id = `room${room}-${column}`;
+    select.setAttribute('aria-label', `Room ${room + 1} ${categories[column]}`);
+    select.required = true;
+    select.add(new Option('Choose…', ''));
+    options.forEach(value => select.add(new Option(value, value)));
+    cell.append(select);
+    row.append(cell);
+  });
+  byId('rooms').append(row);
+}
+function updateProgress() {
+  byId('bar').style.width = `${solved.size / 3 * 100}%`;
+  document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow', solved.size);
+  byId('progressText').textContent = `${solved.size} of 3 solved`;
+  byId('complete').hidden = solved.size !== 3;
+}
+function result(number, correct, failure) {
+  const message = byId(`message${number}`);
+  message.dataset.good = String(correct);
+  message.textContent = correct ? ['','You decoded it! The key is under the clock.','Click! The lock opens.','Every clue fits. Excellent detective work!'][number] : failure;
+  if (correct) {
+    solved.add(number);
+    byId(`puzzle${number}`).classList.add('solved');
+    byId(`stamp${number}`).textContent = '✓ Solved';
+    updateProgress();
+  }
+}
+byId('form1').addEventListener('submit', event => {
+  event.preventDefault();
+  const answer = byId('answer1').value.toLowerCase().replace(/[^a-z]/g, '');
+  result(1, ['clock','theclock','undertheclock','thekeyisundertheclock'].includes(answer), 'Keep going! Decode the last word one letter at a time.');
+});
+byId('form2').addEventListener('submit', event => {
+  event.preventDefault();
+  result(2, byId('answer2').value === '042', 'That code doesn’t fit every clue. Check both the digits and their positions.');
+});
+byId('form3').addEventListener('submit', event => {
+  event.preventDefault();
+  const entries = expected.map((row, room) => row.map((_, column) => byId(`room${room}-${column}`).value));
+  const duplicates = [0,1,2].some(column => new Set(entries.map(row => row[column])).size !== 4);
+  if (duplicates) {
+    result(3, false, 'Use each explorer, color, and treasure exactly once. You have a repeated choice.');
+    return;
+  }
+  result(3, expected.every((row, room) => row.every((value, column) => entries[room][column] === value)), 'Some clues don’t fit yet. Read each clue against your table and try again.');
+});
+document.querySelectorAll('[data-hint]').forEach(button => button.addEventListener('click', () => {
+  const number = button.dataset.hint;
+  const box = byId(`hint${number}`);
+  const index = hintCounts[number]++;
+  const paragraph = document.createElement('p');
+  paragraph.textContent = `Hint ${index + 1}: ${hints[number][index]}`;
+  box.append(paragraph);
+  box.hidden = false;
+  button.textContent = hintCounts[number] === hints[number].length ? 'All hints shown' : 'Another hint';
+  button.disabled = hintCounts[number] === hints[number].length;
+}));
+document.querySelectorAll('[data-reveal]').forEach(button => button.addEventListener('click', () => {
+  if (!button.dataset.ready) {
+    button.dataset.ready = 'true';
+    button.textContent = 'Show the answer? Click again';
+    return;
+  }
+  const solution = byId(`solution${button.dataset.reveal}`);
+  solution.hidden = !solution.hidden;
+  button.textContent = solution.hidden ? 'Show solution' : 'Hide solution';
+}));
+byId('reset').addEventListener('click', () => {
+  if (window.confirm('Clear your answers, notes, hints, and solved badges to start again?')) window.location.reload();
+});
+</script>
+<script>
+// Added for MyPrep: tells the page around it how many are solved. Nothing else leaves this file.
+(() => { const el = document.getElementById('progressText'); const say = () => { const m = /^(\d+) of (\d+)/.exec(el.textContent); if (m && parent !== window) parent.postMessage({ quest: +m[1], of: +m[2] }, '*'); };
+new MutationObserver(say).observe(el, { childList: true, characterData: true, subtree: true }); say(); })();
+</script>
+</body>
+</html>
