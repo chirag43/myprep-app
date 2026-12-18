@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#24344d">
+<title>The Explorer’s Vault · Five Puzzle Quest</title>
+<style>
+:root{--ink:#24344d;--paper:#f6f1e6;--line:#d8d8c9;--accent:#b94721;--green:#25694f}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c65a27;outline-offset:4px}.wrap{max-width:920px;margin:auto}header{background:var(--ink);color:#fff9ed;padding:45px 24px 35px}.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#edbc80}h1{font:700 clamp(35px,7vw,61px)/1.1 Georgia,serif;margin:15px 0}header p{max-width:620px;color:#d8e0eb}nav,.actions,.tools{display:flex;gap:12px;flex-wrap:wrap}nav{margin:25px 0}nav a{color:#fff9ed;text-decoration:none;border:1px solid #8895a6;border-radius:30px;padding:8px 15px;font-size:14px}.progress{display:flex;gap:15px;align-items:center;font-size:14px}.track{height:6px;width:155px;background:#ffffff25;border-radius:5px;overflow:hidden}.track span{display:block;background:#edbc80;height:100%;width:0}main{padding:28px 20px 45px}.intro,.sub{font-size:14px;color:#596878}article{padding:clamp(20px,5vw,40px);background:#fffdf7;border:1px solid var(--line);border-radius:17px;margin:26px 0;scroll-margin-top:20px}article.solved{border-color:var(--green)}.topline{display:flex;justify-content:space-between;gap:12px}.level{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:800}.stamp{font-size:13px;font-weight:750;color:var(--green)}h2{font:700 clamp(27px,5vw,35px)/1.2 Georgia,serif;margin:16px 0}.sub{margin-top:-4px}.rule{background:#eeeee6;border-radius:9px;padding:13px 17px;font-size:15px}.primary{background:var(--ink);color:white;border:1px solid var(--ink);border-radius:7px;padding:11px 19px;font-size:14px;font-weight:750}.primary:hover{background:#3a5173}.primary:disabled{opacity:.55;cursor:default}.secondary{border:1px solid #9aa6b5;background:white;color:var(--ink);border-radius:7px;padding:9px 14px;font-size:14px}.quiet{border:0;background:transparent;color:#536577;text-decoration:underline;text-underline-offset:3px;padding:6px 0;font-size:13px}.tools{border-top:1px solid var(--line);margin-top:15px;padding-top:13px;gap:22px}.message{min-height:26px;font-size:14px;font-weight:650;margin:14px 0 0}.message[data-good="true"]{color:var(--green)}.message[data-good="false"]{color:#a43820}.hint,.solution{border-left:3px solid #cba269;background:#f6efdf;margin-top:13px;padding:12px 16px;font-size:15px}.solution{background:#eaf2e9;border-color:var(--green)}.hint p{margin:5px 0}.equations{background:var(--ink);color:#fff9ed;text-align:center;padding:22px;border-radius:12px;margin:24px 0;font:700 clamp(18px,4vw,25px)/1.9 ui-monospace,monospace}label{display:block;font-size:14px;font-weight:650}input[type=number],select{padding:10px;border:1px solid #9ca9b7;border-radius:7px;background:white;color:var(--ink);max-width:100%;width:170px}.answer-row{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-top:22px}.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}.door{padding:18px 14px;border-radius:12px;border:2px solid}.door h3{font-size:16px;margin:0 0 8px}.door p{font-size:14px;margin:0}.red{background:#fbede5;border-color:#c77561}.blue{background:#e6edf9;border-color:#6c89b4}.green{background:#e8efdf;border-color:#85a773}.jugs{display:flex;gap:25px;justify-content:center;align-items:end;margin:28px 0}.jug{text-align:center;width:130px}.vessel{height:150px;width:100%;border:3px solid var(--ink);border-top:0;border-radius:0 0 17px 17px;position:relative;overflow:hidden;background:#f3f3e9}.water{position:absolute;bottom:0;width:100%;background:#7bb8d3;transition:height .25s}.reading{position:absolute;inset:0;display:grid;place-content:center;font:800 24px ui-monospace,monospace;color:#183444}.jug.small .vessel{height:105px}.jug strong{display:block;font-size:14px;margin-top:8px}.fine{font-size:13px;color:#596878}.nonogram-wrap{overflow:auto;margin:23px 0}.nonogram{border-collapse:separate;border-spacing:4px;margin:auto;table-layout:fixed}.nonogram td{padding:0;width:44px;height:44px}.nonogram th{font:700 15px/1.35 ui-monospace,monospace;text-align:center;min-width:38px}.nonogram thead th{vertical-align:bottom;padding-bottom:8px}.nonogram tbody th{text-align:right;padding-right:8px}.pixel{width:44px;height:44px;background:#fff;border:1px solid #8995a4;border-radius:5px;color:#596878;font-weight:700}.pixel[data-state="1"]{background:var(--ink);color:#fff}.pixel[data-state="2"]{background:#efeee9}.bridge-scene{display:grid;grid-template-columns:1fr 60px 1fr;gap:10px;margin:24px 0}.bank{background:#e9ecdf;border-radius:12px;padding:15px;min-height:150px}.bank h3{font-size:13px;margin:0 0 10px}.bank ul{list-style:none;margin:0;padding:0;font-size:14px}.bridge{display:grid;place-content:center;background:repeating-linear-gradient(0deg,#c5a57b,#c5a57b 13px,#9e805c 13px,#9e805c 16px);border-radius:8px;color:#2b3040;font-size:23px}.traveler-options{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.traveler-options label{background:#eef0e8;border:1px solid #b5bdb2;border-radius:7px;padding:8px 12px;display:flex;gap:8px;align-items:center}.traveler-options input{width:18px;height:18px}.history{font-size:13px;margin-top:15px}.scratch{margin-top:22px}summary{cursor:pointer;font-size:14px}textarea{width:100%;min-height:110px;margin-top:10px;border:1px solid var(--line);border-radius:7px;padding:12px;font:15px/1.5 system-ui,sans-serif;resize:vertical;background:#fffdf7;color:var(--ink)}.celebrate{text-align:center;background:#e7eee2;border:1px solid #9ab394;padding:25px;border-radius:14px}.celebrate h2{margin-top:0}footer{text-align:center;font-size:13px;color:#596878;padding:0 20px 30px}[hidden]{display:none!important}@media(max-width:520px){.doors{grid-template-columns:1fr}.door{padding:13px}.bridge-scene{grid-template-columns:1fr 30px 1fr;gap:6px}.bank{padding:12px 9px}.nonogram{border-spacing:3px}.pixel{height:38px;width:38px}.nonogram td{width:38px;height:38px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media print{header{background:white;color:var(--ink);padding:8px}header p{color:var(--ink)}nav,.progress,.tools,.actions,.scratch,footer{display:none}article{break-inside:avoid;padding:18px;margin:12px 0}main{padding:0}.equations{background:#eee;color:var(--ink)}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">Quest three · Five new challenges · Ages 10+</div><h1>The Explorer’s Vault<br>The Five Trials</h1><p>Decode the market, choose a door, measure the water, uncover a hidden picture, and guide your team across the bridge.</p><nav aria-label="Choose a puzzle"><a href="#puzzle1">01 · Market</a><a href="#puzzle2">02 · Doors</a><a href="#puzzle3">03 · Water</a><a href="#puzzle4">04 · Picture</a><a href="#puzzle5">05 · Bridge</a></nav><div class="progress"><div class="track" role="progressbar" aria-label="Puzzles solved" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="bar"></span></div><span id="progressText" aria-live="polite">0 of 5 solved</span></div></div></header>
+<main class="wrap"><p class="intro"><strong>No timer. Unlimited tries.</strong> Start anywhere, use paper if it helps, and open hints one at a time. The final two puzzles may take some patient experimenting.</p><noscript><p>Please enable JavaScript for the games and answer checks.</p></noscript>
+<article id="puzzle1"><div class="topline"><span class="level">01 / Medium</span><span class="stamp" id="stamp1"></span></div><h2>The mystery market</h2><p class="sub">Skill: finding unknown values</p><p>A market stall uses symbols instead of prices. Each symbol always has the same whole-number value.</p><div class="equations">Apple + Apple + Pear = 17<br>Pear + Pear + Apple = 19<br>Star + Pear = 11</div><p><strong>Multiply Pear by Star, then add Apple. What is the result?</strong></p><p class="rule">Your target is Apple + (Pear × Star). Find the value of each symbol first.</p><form id="form1" class="answer-row" autocomplete="off"><label>Your result<input id="answer1" type="number" min="0" step="1" required></label><button class="primary" type="submit">Check answer →</button></form></article>
+<article id="puzzle2"><div class="topline"><span class="level">02 / Tricky</span><span class="stamp" id="stamp2"></span></div><h2>The three talking doors</h2><p class="sub">Skill: testing possibilities</p><p>Exactly one door hides a treasure. Each door makes a statement, but <strong>exactly one of the three statements is true</strong>.</p><div class="doors"><div class="door red"><h3>RED DOOR</h3><p>“The treasure is not behind the blue door.”</p></div><div class="door blue"><h3>BLUE DOOR</h3><p>“The treasure is behind this blue door.”</p></div><div class="door green"><h3>GREEN DOOR</h3><p>“The treasure is not behind this green door.”</p></div></div><p><strong>Which door hides the treasure?</strong></p><form id="form2" class="answer-row"><label>Choose a door<select id="answer2" required><option value="">Choose…</option><option>Red</option><option>Blue</option><option>Green</option></select></label><button class="primary" type="submit">Try the door →</button></form></article>
+<article id="puzzle3"><div class="topline"><span class="level">03 / Hard</span><span class="stamp" id="stamp3"></span></div><h2>The water keeper</h2><p class="sub">Skill: making a useful amount from awkward sizes</p><p>You have a <strong>5-liter jug</strong> and a <strong>3-liter jug</strong>, with no measuring marks. A tap supplies unlimited water.</p><p class="rule">You can fill a jug completely, empty it completely, or pour from one jug into the other until the source is empty or the destination is full. <strong>Get exactly 4 liters in the 5-liter jug.</strong></p><div class="jugs"><div class="jug"><div class="vessel"><div class="water" id="water5"></div><div class="reading" id="reading5" aria-live="polite">0 L</div></div><strong>5-liter jug</strong></div><div class="jug small"><div class="vessel"><div class="water" id="water3"></div><div class="reading" id="reading3" aria-live="polite">0 L</div></div><strong>3-liter jug</strong></div></div><div class="actions"><button class="secondary" data-jug="fill5">Fill 5 L</button><button class="secondary" data-jug="fill3">Fill 3 L</button><button class="secondary" data-jug="empty5">Empty 5 L</button><button class="secondary" data-jug="empty3">Empty 3 L</button><button class="secondary" data-jug="pour53">Pour 5 L → 3 L</button><button class="secondary" data-jug="pour35">Pour 3 L → 5 L</button></div><p id="jugMoves" class="fine">Moves: 0</p><button id="resetJugs" class="quiet" type="button">Restart the water puzzle</button><details class="history"><summary>Your water moves</summary><ol id="jugHistory"></ol></details></article>
+<article id="puzzle4"><div class="topline"><span class="level">04 / Very hard</span><span class="stamp" id="stamp4"></span></div><h2>The hidden mosaic</h2><p class="sub">Skill: combining row and column clues</p><p>Reveal a tiny picture by filling squares in the grid. The numbers beside each row and above each column describe its filled squares.</p><p class="rule"><strong>5</strong> means five filled squares in a single run. <strong>1 1</strong> means two separate single filled squares, with at least one empty square between them. Runs appear in the order shown. Every other square is empty.</p><p class="fine">Click or tap a square to cycle: blank → filled → × (marked empty). You may leave empty squares blank or mark them ×.</p><div class="nonogram-wrap"><table class="nonogram" aria-label="Five by five picture puzzle"><thead><tr><td></td><th scope="col">2</th><th scope="col">4</th><th scope="col">4</th><th scope="col">4</th><th scope="col">2</th></tr></thead><tbody id="pixelRows"></tbody></table></div><div class="actions"><button id="checkMosaic" class="primary" type="button">Check the picture →</button><button id="resetMosaic" class="quiet" type="button">Clear the grid</button></div></article>
+<article id="puzzle5"><div class="topline"><span class="level">05 / Hardest</span><span class="stamp" id="stamp5"></span></div><h2>The midnight bridge</h2><p class="sub">Skill: finding a better plan than the obvious one</p><p>Four explorers must cross a narrow bridge at night. Their crossing times are <strong>1, 2, 5, and 10 minutes</strong>. They have one lantern.</p><p class="rule">One or two explorers can cross at a time. The lantern must travel on <strong>every crossing, including returns</strong>. A pair takes as long as its slower explorer. Everyone starts on the left. <strong>Get everyone to the right in 17 minutes or less.</strong> No one can cross without the lantern.</p><div class="bridge-scene"><section class="bank" aria-label="Left bank"><h3>LEFT BANK</h3><ul id="leftBank"></ul></section><div class="bridge" aria-hidden="true">≡</div><section class="bank" aria-label="Right bank"><h3>RIGHT BANK</h3><ul id="rightBank"></ul></section></div><p id="bridgeStatus" class="fine" aria-live="polite"></p><fieldset style="border:0;padding:0;margin:0"><legend style="font-size:14px;font-weight:650">Choose one or two explorers on the lantern’s side</legend><div id="travelers" class="traveler-options"></div></fieldset><div class="actions"><button id="crossBridge" class="primary" type="button">Cross with the lantern →</button><button id="resetBridge" class="quiet" type="button">Restart the bridge puzzle</button></div><details class="history"><summary>Your bridge crossings</summary><ol id="bridgeHistory"></ol></details></article>
+<div id="complete" class="celebrate" hidden><div class="eyebrow" style="color:var(--green)">All five trials complete</div><h2>The vault is open!</h2><p>You used arithmetic, logic, experiments, patterns, and planning. That is a serious explorer’s toolkit.</p></div><details class="scratch"><summary>Open your scratchpad</summary><label for="notes">Your working stays here while this page is open.</label><textarea id="notes" placeholder="Try an idea. Draw a possibility. Make a plan."></textarea></details></main><footer>One self-contained HTML file · Works offline · No accounts needed</footer>
+<script>
+function jugStep(state, action) {
+  const [a,b] = state;
+  const toSmall = Math.min(a, 3-b);
+  const toLarge = Math.min(b, 5-a);
+  return {fill5:[5,b],fill3:[a,3],empty5:[0,b],empty3:[a,0],pour53:[a-toSmall,b+toSmall],pour35:[a+toLarge,b-toLarge]}[action] || state;
+}
+function runs(values) {
+  const result = [];
+  let count = 0;
+  for (const filled of [...values, false]) {
+    if (filled) count++;
+    else if (count) { result.push(count); count = 0; }
+  }
+  return result;
+}
+function validMosaic(grid) {
+  const rowClues = [[1,1],[5],[5],[3],[1]];
+  const columnClues = [[2],[4],[4],[4],[2]];
+  const same = (a,b) => a.join(',') === b.join(',');
+  return grid.every((row,i) => same(runs(row),rowClues[i])) && columnClues.every((clue,c) => same(runs(grid.map(row => row[c])),clue));
+}
+const $ = id => document.getElementById(id);
+const solved = new Set();
+const hintCounts = {};
+const content = [
+  {hints:['Compare the first two equations. The second has one extra Pear and one fewer Apple. What does that tell you?','Pear is worth 2 more than Apple. Try replacing Pear with Apple + 2 in the first equation.'],solution:'<strong>33.</strong><p>Pear is 2 more than Apple. So 3 × Apple + 2 = 17, giving Apple = 5. Pear = 7 and Star = 4. The target is 5 + (7 × 4) = 33.</p>'},
+  {hints:['Pretend the treasure is behind the red door. How many statements would be true?','If it were behind the blue door, the blue and green statements would both be true. Test green next.'],solution:'<strong>The green door.</strong><p>If the treasure is green, the red statement is true, the blue statement is false, and the green statement is false: exactly one true statement. Red or blue would each make two statements true.</p>'},
+  {hints:['Fill the 5-liter jug and pour into the 3-liter jug. You now have 2 liters left in the big jug.','Empty the small jug, then put those 2 liters into it. How much space remains in the small jug?','Fill the big jug again. The small jug has room for only 1 more liter.'],solution:'<strong>A six-move solution:</strong><ol><li>Fill 5 L: (5, 0).</li><li>Pour 5 L → 3 L: (2, 3).</li><li>Empty 3 L: (2, 0).</li><li>Pour 5 L → 3 L: (0, 2).</li><li>Fill 5 L: (5, 2).</li><li>Pour 5 L → 3 L: (4, 3).</li></ol><p>Each pair shows (big jug, small jug). You have exactly 4 liters in the big jug.</p>'},
+  {hints:['A row marked 5 has no room for any gaps. Fill all five squares in rows 2 and 3.','A run of 4 in a five-square column must include its middle three squares. Use that in columns 2, 3, and 4.','Columns 1 and 5 already have their full run of 2 in rows 2 and 3. All their other squares must be empty.'],solution:'<strong>The picture is a heart.</strong><pre style="font:20px/1.5 ui-monospace,monospace" aria-label="Empty filled empty filled empty; five filled; five filled; empty three filled empty; empty empty filled empty empty">· ■ · ■ ·\n■ ■ ■ ■ ■\n■ ■ ■ ■ ■\n· ■ ■ ■ ·\n· · ■ · ·</pre><p>Read every row and column to check its runs against the clues.</p>'},
+  {hints:['Having the 1-minute explorer escort everyone separately takes 19 minutes. Can the two slowest explorers cross together?','Send the 1- and 2-minute explorers across first, then bring one back. Now plan a 5-and-10 crossing.','Try: 1 + 2 cross, 1 returns, 5 + 10 cross. Who can bring the lantern back quickly?'],solution:'<strong>17 minutes, in five crossings.</strong><ol><li>1 and 2 cross: 2 minutes.</li><li>1 returns: 1 minute.</li><li>5 and 10 cross: 10 minutes.</li><li>2 returns: 2 minutes.</li><li>1 and 2 cross: 2 minutes.</li></ol><p>Total: 2 + 1 + 10 + 2 + 2 = 17. The key is sending the two slowest explorers together and letting the two fastest handle returns.</p>'}
+];
+function message(n, text, good) {
+  $(`message${n}`).textContent = text;
+  $(`message${n}`).dataset.good = String(good);
+}
+function markSolved(n) {
+  solved.add(n);
+  $(`puzzle${n}`).classList.add('solved');
+  $(`stamp${n}`).textContent = '✓ Solved';
+  $('bar').style.width = `${solved.size / 5 * 100}%`;
+  document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow',solved.size);
+  $('progressText').textContent = `${solved.size} of 5 solved`;
+  $('complete').hidden = solved.size !== 5;
+}
+content.forEach((item,index) => {
+  const n = index+1;
+  hintCounts[n] = 0;
+  const status = document.createElement('p');
+  status.id = `message${n}`; status.className = 'message'; status.setAttribute('role','status');
+  const tools = document.createElement('div'); tools.className = 'tools';
+  const hintButton = document.createElement('button'); hintButton.type = 'button'; hintButton.className = 'quiet'; hintButton.textContent = 'Give me a hint';
+  const reveal = document.createElement('button'); reveal.type = 'button'; reveal.className = 'quiet'; reveal.textContent = 'Reveal solution';
+  const hintBox = document.createElement('div'); hintBox.className = 'hint'; hintBox.hidden = true;
+  const solution = document.createElement('div'); solution.className = 'solution'; solution.hidden = true; solution.innerHTML = item.solution;
+  hintButton.addEventListener('click',() => {
+    const p = document.createElement('p');
+    p.textContent = `Hint ${hintCounts[n]+1}: ${item.hints[hintCounts[n]++]}`;
+    hintBox.append(p); hintBox.hidden = false;
+    hintButton.disabled = hintCounts[n] === item.hints.length;
+    hintButton.textContent = hintButton.disabled ? 'All hints shown' : 'Another hint';
+  });
+  reveal.addEventListener('click',() => {
+    if (!reveal.dataset.ready) { reveal.dataset.ready = 'true'; reveal.textContent = 'Show the answer? Click again'; return; }
+    solution.hidden = !solution.hidden;
+    reveal.textContent = solution.hidden ? 'Show solution' : 'Hide solution';
+  });
+  tools.append(hintButton,reveal);
+  $(`puzzle${n}`).append(status,tools,hintBox,solution);
+});
+$('form1').addEventListener('submit',event => {
+  event.preventDefault(); const correct = $('answer1').value !== '' && Number($('answer1').value) === 33;
+  message(1,correct ? 'Correct! The market’s secret is 33.' : 'Try again. Find the three symbol values, then multiply before adding.',correct);
+  if (correct) markSolved(1);
+});
+$('form2').addEventListener('submit',event => {
+  event.preventDefault(); const correct = $('answer2').value === 'Green';
+  message(2,correct ? 'The green door opens! Exactly one statement is true.' : 'That choice makes two statements true. Try testing another door.',correct);
+  if (correct) markSolved(2);
+});
+let jugs = [0,0]; let jugMoves = 0;
+const jugLabels = {fill5:'Fill 5 L',fill3:'Fill 3 L',empty5:'Empty 5 L',empty3:'Empty 3 L',pour53:'Pour 5 L → 3 L',pour35:'Pour 3 L → 5 L'};
+function renderJugs() {
+  $('water5').style.height = `${jugs[0]/5*100}%`; $('water3').style.height = `${jugs[1]/3*100}%`;
+  $('reading5').textContent = `${jugs[0]} L`; $('reading3').textContent = `${jugs[1]} L`;
+  $('jugMoves').textContent = `Moves: ${jugMoves}`;
+}
+document.querySelectorAll('[data-jug]').forEach(button => button.addEventListener('click',() => {
+  const next = jugStep(jugs,button.dataset.jug);
+  if (next.every((v,i) => v === jugs[i])) { message(3,'That move changes nothing. Try a different action.',false); return; }
+  jugs = next; jugMoves++;
+  const li = document.createElement('li'); li.textContent = `${jugLabels[button.dataset.jug]}: big jug ${jugs[0]} L, small jug ${jugs[1]} L.`; $('jugHistory').append(li);
+  renderJugs();
+  if (jugs[0] === 4) { message(3,`Exactly 4 liters! You solved it in ${jugMoves} moves.`,true); markSolved(3); }
+  else message(3,'Move complete. What could you measure next?',true);
+}));
+$('resetJugs').addEventListener('click',() => {jugs = [0,0]; jugMoves = 0; $('jugHistory').replaceChildren(); renderJugs(); message(3,'Both jugs are empty. Try a new plan.',true);});
+const pixels = [];
+['1 1','5','5','3','1'].forEach((clue,r) => {
+  const tr = document.createElement('tr'); const th = document.createElement('th'); th.scope = 'row'; th.textContent = clue; tr.append(th);
+  const row = [];
+  for (let c = 0; c < 5; c++) {
+    const td = document.createElement('td'); const button = document.createElement('button'); button.type = 'button'; button.className = 'pixel'; button.dataset.state = '0';
+    const describe = () => button.setAttribute('aria-label',`Row ${r+1}, column ${c+1}: ${['blank','filled','marked empty'][Number(button.dataset.state)]}`);
+    button.addEventListener('click',() => {button.dataset.state = String((Number(button.dataset.state)+1)%3); button.textContent = ['','■','×'][Number(button.dataset.state)]; describe();});
+    describe(); row.push(button); td.append(button); tr.append(td);
+  }
+  pixels.push(row); $('pixelRows').append(tr);
+});
+$('checkMosaic').addEventListener('click',() => {
+  const correct = validMosaic(pixels.map(row => row.map(button => button.dataset.state === '1')));
+  message(4,correct ? 'A heart appears! Every row and column matches.' : 'Some runs don’t match yet. Check the full rows first, then read each column.',correct);
+  if (correct) markSolved(4);
+});
+$('resetMosaic').addEventListener('click',() => {pixels.forEach((row,r) => row.forEach((button,c) => {button.dataset.state = '0'; button.textContent = ''; button.setAttribute('aria-label',`Row ${r+1}, column ${c+1}: blank`);})); message(4,'The grid is clear. Start a new picture.',true);});
+const times = [1,2,5,10]; let banks = [0,0,0,0]; let lantern = 0; let elapsed = 0;
+function renderBridge() {
+  $('leftBank').replaceChildren(); $('rightBank').replaceChildren(); $('travelers').replaceChildren();
+  const lanternItem = document.createElement('li'); lanternItem.textContent = '✦ Lantern'; $(lantern ? 'rightBank' : 'leftBank').append(lanternItem);
+  banks.forEach((side,i) => {
+    const li = document.createElement('li'); li.textContent = `${times[i]}-minute explorer`; $(side ? 'rightBank' : 'leftBank').append(li);
+    if (side === lantern) {
+      const label = document.createElement('label'); const input = document.createElement('input'); input.type = 'checkbox'; input.value = String(i); input.name = 'traveler';
+      label.append(input,document.createTextNode(`${times[i]} min`)); $('travelers').append(label);
+    }
+  });
+  const done = banks.every(side => side === 1);
+  $('crossBridge').disabled = done || elapsed >= 17;
+  $('bridgeStatus').textContent = `Time used: ${elapsed} / 17 minutes · Lantern: ${lantern ? 'right' : 'left'} bank`;
+  $('crossBridge').textContent = lantern ? '← Return with the lantern' : 'Cross with the lantern →';
+}
+$('crossBridge').addEventListener('click',() => {
+  if (banks.every(side => side === 1) || elapsed >= 17) return;
+  const selected = [...$('travelers').querySelectorAll('input:checked')].map(input => Number(input.value));
+  if (selected.length < 1 || selected.length > 2) {message(5,'Choose one or two explorers to carry the lantern.',false); return;}
+  const cost = Math.max(...selected.map(i => times[i]));
+  if (elapsed+cost > 17) {message(5,`That crossing would bring the total to ${elapsed+cost} minutes. Restart and try a different plan.`,false); return;}
+  elapsed += cost; lantern = 1-lantern; selected.forEach(i => banks[i] = lantern);
+  const li = document.createElement('li'); li.textContent = `${selected.map(i => times[i]).join(' + ')} → ${lantern ? 'right' : 'left'}: ${cost} min (total ${elapsed}).`; $('bridgeHistory').append(li);
+  renderBridge();
+  if (banks.every(side => side === 1)) {message(5,`Everyone is across in ${elapsed} minutes. Brilliant planning!`,true); markSolved(5);}
+  else if (elapsed === 17) message(5,'Time is up and someone is still on the left. Restart and try another plan.',false);
+  else message(5,'Crossing complete. Remember to plan the lantern’s return.',true);
+});
+$('resetBridge').addEventListener('click',() => {banks = [0,0,0,0]; lantern = 0; elapsed = 0; $('bridgeHistory').replaceChildren(); renderBridge(); message(5,'Everyone is back on the left. Try a new plan.',true);});
+renderJugs(); renderBridge();
+</script>
+<script>
+// Added for MyPrep: tells the page around it how many are solved. Nothing else leaves this file.
+(() => { const el = document.getElementById('progressText'); const say = () => { const m = /^(\d+) of (\d+)/.exec(el.textContent); if (m && parent !== window) parent.postMessage({ quest: +m[1], of: +m[2] }, '*'); };
+new MutationObserver(say).observe(el, { childList: true, characterData: true, subtree: true }); say(); })();
+</script>
+</body>
+</html>

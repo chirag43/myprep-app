@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#193c3a">
+<title>The Explorer’s Vault · Quest Two</title>
+<style>
+:root{--ink:#193c3a;--paper:#f6f1e6;--line:#d8d8c9;--accent:#b94721;--green:#25694f}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c65a27;outline-offset:4px}.wrap{max-width:920px;margin:auto}header{background:var(--ink);color:#fff9ed;padding:45px 24px 35px}.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#edbc80}h1{font:700 clamp(35px,7vw,61px)/1.1 Georgia,serif;margin:15px 0}header p{max-width:610px;color:#d8e4dc}nav{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}nav a{color:#fff9ed;text-decoration:none;border:1px solid #849a94;border-radius:30px;padding:8px 17px;font-size:14px}.progress{display:flex;gap:15px;align-items:center;font-size:14px}.track{height:6px;width:155px;background:#ffffff25;border-radius:5px;overflow:hidden}.track span{display:block;background:#edbc80;height:100%;width:0;transition:width .3s}main{padding:28px 20px 45px}.intro{font-size:14px;color:#526763;margin:0 0 24px}article{padding:clamp(20px,5vw,40px);background:#fffdf7;border:1px solid var(--line);border-radius:17px;margin-bottom:26px;scroll-margin-top:20px}article.solved{border-color:var(--green)}.topline{display:flex;justify-content:space-between;gap:12px}.level{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800}.stamp{font-size:13px;font-weight:750;color:var(--green)}h2{font:700 clamp(28px,5vw,35px)/1.2 Georgia,serif;margin:16px 0}h3{font-size:17px}.sub{font-size:14px;color:#5d716b;margin-top:-4px}.rule{background:#eeeee3;border-radius:9px;padding:13px 17px;font-size:15px}.primary{background:var(--ink);color:white;border:1px solid var(--ink);border-radius:7px;padding:11px 20px;font-size:14px;font-weight:750}.primary:hover{background:#2e5c55}.primary:disabled{opacity:.6;cursor:default}.quiet{border:0;background:transparent;color:#526763;text-decoration:underline;text-underline-offset:3px;padding:6px 0;font-size:13px}.tools{border-top:1px solid var(--line);margin-top:15px;padding-top:13px;display:flex;gap:22px;flex-wrap:wrap}.message{min-height:26px;font-size:14px;font-weight:650;margin:14px 0 0}.message[data-good="true"]{color:var(--green)}.message[data-good="false"]{color:#a43820}.hint,.solution{border-left:3px solid #cba269;background:#f6efdf;margin-top:13px;padding:12px 16px;font-size:15px}.solution{background:#eaf2e9;border-color:var(--green)}.hint p{margin:5px 0}.pyramid{max-width:440px;margin:28px auto;display:grid;gap:8px}.pyramid-row{display:flex;justify-content:center;gap:8px}.brick{display:flex;justify-content:center;align-items:center;border-radius:9px;width:77px;height:59px;background:#e8ede4;font:700 23px ui-monospace,monospace}.brick input{width:100%;height:100%;text-align:center;font:inherit;color:var(--ink);border:2px dashed #8b9c8d;background:white;border-radius:9px;appearance:textfield}.brick input::-webkit-inner-spin-button{appearance:none}.river{display:grid;grid-template-columns:1fr 65px 1fr;gap:8px;margin:25px 0 15px}.bank{border-radius:12px;background:#e9eedf;padding:16px;min-height:160px}.bank h3{margin:0 0 12px;font-size:13px}.bank ul{list-style:none;padding:0;margin:0;font-size:15px}.water{border-radius:12px;background:repeating-linear-gradient(170deg,#c8e2e2,#c8e2e2 12px,#bad8db 12px,#bad8db 24px);display:flex;align-items:center;justify-content:center;font-size:27px}.crossing{display:flex;flex-wrap:wrap;gap:12px;align-items:end}label{display:block;font-size:14px;font-weight:650}select{padding:10px;border:1px solid #9caeaa;border-radius:7px;background:white;color:var(--ink);max-width:100%}.moves{font-size:13px;color:#5d716b}.log{font-size:13px;color:#526763;margin:12px 0}.sum{white-space:pre;text-align:right;width:max-content;max-width:100%;margin:25px auto;background:var(--ink);color:#fff9ed;padding:22px 28px;border-radius:12px;font:700 clamp(22px,5vw,32px)/1.7 ui-monospace,monospace;letter-spacing:.2em}.letter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.letter-grid input{display:block;width:100%;min-width:0;border:1px solid #9caeaa;border-radius:7px;padding:9px;text-align:center;color:var(--ink);font:700 21px ui-monospace,monospace;background:white}.letter-grid label{text-align:center}.scratch{margin-top:22px}summary{cursor:pointer;font-size:14px}textarea{width:100%;min-height:110px;margin-top:10px;border:1px solid var(--line);border-radius:7px;padding:12px;font:15px/1.5 system-ui,sans-serif;color:var(--ink);resize:vertical;background:#fffdf7}.celebrate{text-align:center;background:#e7eee2;border:1px solid #9ab394;padding:25px;border-radius:14px}.celebrate h2{margin-top:0}footer{text-align:center;font-size:13px;color:#526763;padding:0 20px 30px}[hidden]{display:none!important}@media(max-width:480px){.river{grid-template-columns:1fr 35px 1fr;gap:5px}.bank{padding:12px 9px}.bank ul{font-size:13px}.brick{width:61px;height:54px}.pyramid-row{gap:6px}.letter-grid{gap:10px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}@media print{body{font-size:12px}header{background:white;color:#193c3a;padding:8px}header p{color:#193c3a}nav,.progress,.tools,button,.scratch,.moves,.log{display:none}article{break-inside:avoid;padding:18px;margin:12px 0}main{padding:0}.sum{background:#eee;color:#193c3a}.message:empty{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">A new adventure · Ages 10+</div><h1>The Explorer’s Vault<br>Quest Two</h1><p>Rebuild a number pyramid, guide a boat across a river, and crack a sum made of letters. Three new challenges await.</p><nav aria-label="Choose a puzzle"><a href="#puzzle1">01 · Medium</a><a href="#puzzle2">02 · Hard</a><a href="#puzzle3">03 · Hardest</a></nav><div class="progress"><div class="track" role="progressbar" aria-label="Puzzles solved" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span id="bar"></span></div><span id="progressText" aria-live="polite">0 of 3 solved</span></div></div></header>
+<main class="wrap"><p class="intro"><strong>Pack a pencil and some patience.</strong> No timer, unlimited tries, and hints when you need them. The last puzzle is a real stretch—working together is welcome!</p><noscript><p>Enable JavaScript to check answers and play the river puzzle.</p></noscript>
+<article id="puzzle1"><div class="topline"><span class="level">01 / Medium</span><span class="stamp" id="stamp1"></span></div><h2>The broken pyramid</h2><p class="sub">Skill: working backward</p><p>Four numbers have faded from an ancient number pyramid. Can you restore them?</p><p class="rule">Each brick equals the <strong>sum of the two bricks directly below it</strong>. For example, bricks showing 4 and 7 would support a brick showing 11.</p><form id="form1" autocomplete="off"><div class="pyramid" role="group" aria-label="Number pyramid, top to bottom"><div class="pyramid-row"><span class="brick">44</span></div><div class="pyramid-row"><span class="brick">24</span><span class="brick"><input id="brickA" type="number" min="0" step="1" required aria-label="Second row, right brick"></span></div><div class="pyramid-row"><span class="brick"><input id="brickB" type="number" min="0" step="1" required aria-label="Third row, left brick"></span><span class="brick">11</span><span class="brick"><input id="brickC" type="number" min="0" step="1" required aria-label="Third row, right brick"></span></div><div class="pyramid-row"><span class="brick">5</span><span class="brick"><input id="brickD" type="number" min="0" step="1" required aria-label="Bottom row, second brick"></span><span class="brick">3</span><span class="brick">6</span></div></div><button class="primary" type="submit">Check the pyramid →</button></form><p class="message" id="message1" role="status"></p><div class="tools"><button class="quiet" data-hint="1" type="button">Give me a hint</button><button class="quiet" data-reveal="1" type="button">Reveal solution</button></div><div id="hint1" class="hint" hidden></div><div id="solution1" class="solution" hidden><strong>The missing numbers are 20, 13, 9, and 8.</strong><p>Bottom row: 5, 8, 3, 6.<br>Next row: 13, 11, 9.<br>Next row: 24, 20.<br>Top: 44.</p><p>You can work upward by adding or downward by subtracting: 44 − 24 = 20, for example.</p></div></article>
+<article id="puzzle2"><div class="topline"><span class="level">02 / Hard</span><span class="stamp" id="stamp2"></span></div><h2>The river rescue</h2><p class="sub">Skill: planning ahead—even when you need to go backward</p><p>You need to take a fox, a chicken, and a sack of grain across a river. You row the boat, which has room for <strong>you and just one passenger or item</strong>. You may also cross alone.</p><p class="rule">When you are away from a bank, the <strong>fox cannot be left with the chicken</strong>, and the <strong>chicken cannot be left with the grain</strong>. Everyone starts on the left. Get everyone safely to the right!</p><div class="river"><section class="bank" aria-label="Left bank"><h3>LEFT BANK</h3><ul id="leftBank"></ul></section><div class="water" aria-hidden="true">≈</div><section class="bank" aria-label="Right bank"><h3>RIGHT BANK</h3><ul id="rightBank"></ul></section></div><p class="moves" id="boatState" aria-live="polite"></p><div class="crossing"><label>Take with you<select id="cargo"></select></label><button id="sail" class="primary" type="button">Cross the river →</button><button id="resetRiver" class="quiet" type="button">Restart this crossing</button></div><p class="message" id="message2" role="status"></p><details class="log"><summary>See your crossing history</summary><ol id="history"></ol></details><div class="tools"><button class="quiet" data-hint="2" type="button">Give me a hint</button><button class="quiet" data-reveal="2" type="button">Reveal solution</button></div><div id="hint2" class="hint" hidden></div><div id="solution2" class="solution" hidden><strong>You can do it in 7 crossings.</strong><ol><li>Take the chicken to the right.</li><li>Return alone.</li><li>Take the fox to the right.</li><li>Bring the chicken back to the left.</li><li>Take the grain to the right.</li><li>Return alone.</li><li>Take the chicken to the right.</li></ol><p>The surprising move is bringing the chicken back. You can also swap the fox and grain in this plan.</p></div></article>
+<article id="puzzle3"><div class="topline"><span class="level">03 / Hardest</span><span class="stamp" id="stamp3"></span></div><h2>The letter-number vault</h2><p class="sub">Skill: deduction, place value, and carrying digits</p><p>The final vault has a strange addition problem. Replace every letter with a digit so that the sum works.</p><div class="sum" role="img" aria-label="SEND plus MORE equals MONEY">  SEND
++ MORE
+──────
+ MONEY</div><p class="rule">Each letter stands for <strong>one digit from 0 to 9</strong>. The same letter always means the same digit. Different letters must have different digits. S and M cannot be 0, because numbers cannot begin with 0. Two digits will be unused.</p><p><strong>Find the digits for S, E, N, D, M, O, R, and Y.</strong> Try using the carries between columns to narrow things down.</p><form id="form3" autocomplete="off"><div class="letter-grid" id="letters"></div><button class="primary" type="submit">Try the vault →</button></form><p class="message" id="message3" role="status"></p><div class="tools"><button class="quiet" data-hint="3" type="button">Give me a hint</button><button class="quiet" data-reveal="3" type="button">Reveal solution</button></div><div id="hint3" class="hint" hidden></div><div id="solution3" class="solution" hidden><strong>9567 + 1085 = 10652.</strong><p>S = 9, E = 5, N = 6, D = 7, M = 1, O = 0, R = 8, Y = 2.</p><p>Two four-digit numbers can only create a fifth digit by carrying 1, so M = 1. In the thousands column, S + 1 + a possible carry equals 10 + O. Since digits differ, O must be 0. If that carry were 1, S would be 8—but the hundreds column would then have to carry even though E + 0 + at most 1 is at most 10. Reaching 10 would require E = 9 and N = 0, repeating O. So there is no carry into the thousands, and S = 9.</p><p>In the hundreds column, E + 0 + a carry = N. Since E and N differ, the carry is 1 and N = E + 1. The tens column then gives R + the units carry = 9. R cannot be 9, so R = 8 and the units carry is 1.</p><p>Now D + E = 10 + Y. Of the remaining digits, E = 2, 3, or 4 cannot give both a carry and a valid unused digit for Y; E = 6 would make N = 7 and leave no large enough D. E = 7 or 8 would repeat R or S through N = E + 1. That leaves E = 5, N = 6, D = 7, and Y = 2.</p></div></article>
+<div id="complete" class="celebrate" hidden><div class="eyebrow" style="color:var(--green)">Quest complete</div><h2>You opened the vault!</h2><p>Numbers, planning, and persistence: a true explorer’s toolkit.</p></div><details class="scratch"><summary>Open your scratchpad</summary><label for="notes">Notes stay here while the page is open.</label><textarea id="notes" placeholder="Write an idea, try a calculation, or plan your next crossing."></textarea></details></main><footer>One HTML file. Works offline. No timer, downloads, or accounts needed.</footer>
+<script>
+function safeRiver(state) {
+  return !((state[1] === state[2] && state[0] !== state[1]) || (state[2] === state[3] && state[0] !== state[2]));
+}
+function validSum(values) {
+  const {S,E,N,D,M,O,R,Y} = values;
+  const digits = [S,E,N,D,M,O,R,Y];
+  return digits.every(value => Number.isInteger(value) && value >= 0 && value <= 9) && new Set(digits).size === 8 && S !== 0 && M !== 0 && 1000*S+100*E+10*N+D+1000*M+100*O+10*R+E === 10000*M+1000*O+100*N+10*E+Y;
+}
+const $ = id => document.getElementById(id);
+const solved = new Set();
+const hints = {
+  1: ['Start at the bottom: the blank next to 3 must add to 11.', 'To find a missing lower brick, subtract. For example, the missing brick under 24 is 24 − 11.'],
+  2: ['Which passenger must travel first so that the left bank stays safe?', 'You are allowed to bring a passenger back. A move backward can help you move forward.', 'After the chicken crosses first and you return alone, take the fox across. Then bring the chicken back.'],
+  3: ['Start at the far left: adding two four-digit numbers can only carry a 1 into the fifth column. So M = 1.', 'The thousands column then forces O = 0 and S = 9. Think about whether a carry from the hundreds column could really happen.', 'In the hundreds column, E + O + a carry = N. Since O = 0 and E differs from N, N = E + 1.', 'The tens column forces R = 8, with a carry coming from the units column. Now try the unused digits in D + E = 10 + Y.']
+};
+const hintCounts = {1:0,2:0,3:0};
+function message(number, text, good) {
+  $(`message${number}`).textContent = text;
+  $(`message${number}`).dataset.good = String(good);
+}
+function markSolved(number) {
+  solved.add(number);
+  $(`puzzle${number}`).classList.add('solved');
+  $(`stamp${number}`).textContent = '✓ Solved';
+  $('bar').style.width = `${solved.size / 3 * 100}%`;
+  document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow', solved.size);
+  $('progressText').textContent = `${solved.size} of 3 solved`;
+  $('complete').hidden = solved.size !== 3;
+}
+$('form1').addEventListener('submit', event => {
+  event.preventDefault();
+  const correct = ['brickA','brickB','brickC','brickD'].every((id, index) => $(id).value !== '' && Number($(id).value) === [20,13,9,8][index]);
+  message(1, correct ? 'Every brick fits. The pyramid is restored!' : 'Some bricks don’t add up yet. Check each pair of neighbors, starting at the bottom.', correct);
+  if (correct) markSolved(1);
+});
+let river = [0,0,0,0];
+let moves = 0;
+const passengers = ['You + boat','Fox','Chicken','Grain'];
+function renderRiver() {
+  $('leftBank').replaceChildren();
+  $('rightBank').replaceChildren();
+  river.forEach((side, index) => {
+    const item = document.createElement('li');
+    item.textContent = passengers[index];
+    $(side ? 'rightBank' : 'leftBank').append(item);
+  });
+  $('cargo').replaceChildren(new Option('Travel alone', '0'));
+  for (let index = 1; index <= 3; index++) {
+    if (river[index] === river[0]) $('cargo').add(new Option(passengers[index], String(index)));
+  }
+  const done = river.every(side => side === 1);
+  $('sail').disabled = done;
+  $('cargo').disabled = done;
+  $('sail').textContent = river[0] === 0 ? 'Cross to the right →' : '← Cross to the left';
+  $('boatState').textContent = `Boat: ${river[0] ? 'right' : 'left'} bank · Successful crossings: ${moves}`;
+}
+$('sail').addEventListener('click', () => {
+  if (river.every(side => side === 1)) return;
+  const passenger = Number($('cargo').value);
+  if (passenger && river[passenger] !== river[0]) return;
+  const next = [...river];
+  next[0] = 1 - next[0];
+  if (passenger) next[passenger] = next[0];
+  if (!safeRiver(next)) {
+    const foxRisk = next[1] === next[2] && next[0] !== next[1];
+    message(2, foxRisk ? 'Pause! That would leave the fox with the chicken without you. Choose another crossing.' : 'Pause! That would leave the chicken with the grain without you. Choose another crossing.', false);
+    return;
+  }
+  river = next;
+  moves++;
+  const item = document.createElement('li');
+  item.textContent = `${passenger ? `With ${passengers[passenger].toLowerCase()}` : 'Alone'} → ${river[0] ? 'right' : 'left'} bank`;
+  $('history').append(item);
+  renderRiver();
+  if (river.every(side => side === 1)) {
+    markSolved(2);
+    message(2, `Everyone is safe! You did it in ${moves} crossings.${moves === 7 ? ' That is the shortest possible route!' : ' Can you find a route with just 7 crossings?'}`, true);
+  } else message(2, 'Safe crossing. Plan your next move!', true);
+});
+$('resetRiver').addEventListener('click', () => {
+  river = [0,0,0,0];
+  moves = 0;
+  $('history').replaceChildren();
+  message(2, 'Everyone is back on the left. Try a new route.', true);
+  renderRiver();
+});
+for (const letter of 'SENDMORY') {
+  const label = document.createElement('label');
+  label.textContent = letter;
+  const input = document.createElement('input');
+  input.id = `letter${letter}`;
+  input.type = 'text';
+  input.inputMode = 'numeric';
+  input.pattern = '[0-9]';
+  input.maxLength = 1;
+  input.required = true;
+  input.autocomplete = 'off';
+  label.append(input);
+  $('letters').append(label);
+}
+$('form3').addEventListener('submit', event => {
+  event.preventDefault();
+  const values = Object.fromEntries([...'SENDMORY'].map(letter => [letter, Number($(`letter${letter}`).value)]));
+  if (new Set(Object.values(values)).size !== 8) {
+    message(3, 'Each letter needs a different digit. Check for repeats.', false);
+    return;
+  }
+  if (!values.S || !values.M) {
+    message(3, 'S and M begin numbers, so neither can be 0.', false);
+    return;
+  }
+  const correct = validSum(values);
+  message(3, correct ? '9567 + 1085 = 10652. The letter-number vault opens!' : 'That addition doesn’t work yet. Check from the units column toward the left, including every carry.', correct);
+  if (correct) markSolved(3);
+});
+document.querySelectorAll('[data-hint]').forEach(button => button.addEventListener('click', () => {
+  const number = button.dataset.hint;
+  const index = hintCounts[number]++;
+  const paragraph = document.createElement('p');
+  paragraph.textContent = `Hint ${index + 1}: ${hints[number][index]}`;
+  $(`hint${number}`).append(paragraph);
+  $(`hint${number}`).hidden = false;
+  button.disabled = hintCounts[number] === hints[number].length;
+  button.textContent = button.disabled ? 'All hints shown' : 'Another hint';
+}));
+document.querySelectorAll('[data-reveal]').forEach(button => button.addEventListener('click', () => {
+  if (!button.dataset.ready) {
+    button.dataset.ready = 'true';
+    button.textContent = 'Show the answer? Click again';
+    return;
+  }
+  const solution = $(`solution${button.dataset.reveal}`);
+  solution.hidden = !solution.hidden;
+  button.textContent = solution.hidden ? 'Show solution' : 'Hide solution';
+}));
+renderRiver();
+</script>
+<script>
+// Added for MyPrep: tells the page around it how many are solved. Nothing else leaves this file.
+(() => { const el = document.getElementById('progressText'); const say = () => { const m = /^(\d+) of (\d+)/.exec(el.textContent); if (m && parent !== window) parent.postMessage({ quest: +m[1], of: +m[2] }, '*'); };
+new MutationObserver(say).observe(el, { childList: true, characterData: true, subtree: true }); say(); })();
+</script>
+</body>
+</html>
